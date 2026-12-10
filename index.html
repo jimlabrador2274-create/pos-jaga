@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ronda Studio</title>
+<meta name="claude:search" content="Pratinjau aplikasi Ronda Studio: pembuat gambar bergaya layar HP. Pilih alat seperti quotes teks, catatan, daftar chat, chat kustom, ganti foto dan crop miring, atau info saluran dan grup, ubah isi lewat formulir, lihat hasilnya langsung lalu simpan sebagai gambar. Tema gelap dengan aksen kuning amber.">
+<meta name="theme-color" content="#0b0b0d">
+<style>
+:root{--bg:#0b0b0d;--card:#141417;--ink:#f1f1ee;--mute:#8a8a92;--line:#26262b;--acc:#ffb020;--accink:#1a1200}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f2;--card:#fff;--ink:#141417;--mute:#6b6b74;--line:#dcdce0;--acc:#e08a00;--accink:#fff}}
+:root[data-theme="light"]{--bg:#f4f4f2;--card:#fff;--ink:#141417;--mute:#6b6b74;--line:#dcdce0;--acc:#e08a00;--accink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);overflow:hidden}
+#app{flex:1;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border:1.5px solid var(--mute);border-radius:10px;display:grid;place-items:center;font-weight:800}
+.top b{display:block;letter-spacing:.06em}.top small{color:var(--mute);font-size:12px}
+h1{font-size:28px;margin:22px 18px 8px;letter-spacing:-.02em}
+.row{display:flex;gap:14px;align-items:center;width:100%;padding:15px 18px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row i{font:normal 500 12px ui-monospace,monospace;color:var(--mute);width:22px}
+.row span{flex:1}.row b{display:block}.row small{color:var(--mute)}.row em{color:var(--mute);font-style:normal}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.bar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.bar b{font-size:17px}
+.pv{background:#000;padding:12px;display:grid;place-items:center}
+canvas{max-width:100%;max-height:46vh;border-radius:10px;border:1px solid var(--line)}
+form{padding:14px 16px 100px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:12px;color:var(--mute);letter-spacing:.04em}
+input[type=text],textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;color:var(--ink);width:100%}
+textarea{resize:vertical}
+.rg{display:flex;gap:10px;align-items:center}.rg input{flex:1;accent-color:var(--acc)}.rg output{min-width:34px;text-align:right;color:var(--ink)}
+.save{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(100%,400px);padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.save button{width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:var(--accink);font-weight:800;font-size:16px;cursor:pointer}
+#splash{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;z-index:9;transition:opacity .4s}
+#splash .logo{width:72px;height:72px;font-size:30px;border-radius:20px}
+#splash p{letter-spacing:.3em;color:var(--mute);font-size:13px;margin:0}
+#splash .ld{width:120px;height:2px;background:var(--line)}#splash .ld i{display:block;height:100%;width:0;background:var(--acc);animation:ld .9s ease-out forwards}
+@keyframes ld{to{width:100%}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.on{opacity:1}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:700px){html{background:#050507}body{width:400px;height:calc(100% - 40px);max-height:860px;margin:20px auto;border-radius:34px;border:9px solid #000;box-shadow:0 20px 60px #0008}}
+.pvonly form,.pvonly .save{display:none}.pvonly canvas{max-height:78vh}
+@media(prefers-reduced-motion:reduce){#splash .ld i{animation-duration:.01s}}
+</style></head><body>
+<div id="splash"><div class="logo">R.</div><p>RONDA STUDIO</p><div class="ld"><i></i></div></div>
+<div id="app"></div><div class="toast" id="toast" role="status"></div>
+<script>
+const W=1080,H=1920,F='-apple-system,"Segoe UI",Roboto,"Noto Color Emoji","Apple Color Emoji",sans-serif';
+let IMG=null,cur=null,V={},HS=[],HI=0;
+const $=s=>document.querySelector(s),app=$("#app");
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1500)};
+function wrap(c,t,w){const o=[];for(const p of String(t).split("\n")){let l="";for(const x of p.split(" ")){const s=l?l+" "+x:x;if(c.measureText(s).width>w&&l){o.push(l);l=x}else l=s}o.push(l)}return o}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function cut(c,t,w){if(c.measureText(t).width<=w)return t;while(t.length&&c.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"}
+const hue=n=>`hsl(${(String(n).charCodeAt(0)*47)%360} 45% 45%)`;
+function bg(c,col){c.fillStyle=col;c.fillRect(0,0,W,H);c.textAlign="left"}
+function head(c,name){c.fillStyle="#141417";c.fillRect(0,0,W,230);c.fillStyle="#ffb020";c.font=`300 90px ${F}`;c.fillText("‹",44,160);c.fillStyle="#f1f1ee";c.font=`700 48px ${F}`;c.textAlign="center";c.fillText(name,W/2,150);c.textAlign="left"}
+function bubbles(c,msgs,st){let y=300;const ios=st!=="Android";
+ for(const m of msgs){c.font=`400 44px ${F}`;const L=wrap(c,m.t,720),w=Math.max(150,...L.map(l=>c.measureText(l).width))+70,h=L.length*60+84,x=m.me?W-50-w:50;
+  rr(c,x,y,w,h,ios?44:22);c.fillStyle=m.me?(ios?"#0a84ff":"#1f6f4a"):(ios?"#2a2a2e":"#202c33");c.fill();
+  c.fillStyle="#fff";L.forEach((l,i)=>c.fillText(l,x+35,y+62+i*60));
+  c.font=`400 26px ${F}`;c.fillStyle="#ffffffaa";c.textAlign="right";c.fillText(m.time||"",x+w-26,y+h-20);c.textAlign="left";y+=h+26;if(y>H-150)break}}
+const T=(k,l,d)=>({k,l,d,t:"text"}),A=(k,l,d)=>({k,l,d,t:"area"}),R=(k,l,d,a,b,st)=>({k,l,d,t:"range",a,b,st}),S=(k,l,o)=>({k,l,d:o[0],t:"sel",o});
+const M=[
+{n:"Quotes Teks",s:"Satu kalimat per baris, emoji ikut tampil",f:[A("teks","Teks (satu kalimat per baris)","Jaga yang ada,\nsabar yang belum 🙂\nsisanya serahkan ke malam"),T("nama","Nama (opsional)",""),R("uk","Ukuran huruf",72,40,120),S("tema","Tema",["Gelap","Terang"])],
+ d(c,v){const g=v.tema==="Gelap";bg(c,g?"#0b0b0d":"#f4f4f2");c.fillStyle=g?"#f1f1ee":"#141417";const z=+v.uk;c.font=`700 ${z}px ${F}`;const L=wrap(c,v.teks,W-180);let y=(H-L.length*z*1.3)/2+z;L.forEach(l=>{c.fillText(l,90,y);y+=z*1.3});if(v.nama){c.font=`500 40px ${F}`;c.fillStyle="#8a8a92";c.fillText("— "+v.nama,90,y+20)}}},
+{n:"Catatan",s:"Tampilan aplikasi catatan gelap",f:[T("jd","Judul","Daftar jaga malam"),T("tg","Tanggal","10 Desember 2026"),A("isi","Isi catatan","Cek gembok pintu belakang\nIsi termos kopi\nCatat tamu yang masuk\nPulang jam enam")],
+ d(c,v){bg(c,"#1c1c1e");c.fillStyle="#ffb020";c.font=`400 46px ${F}`;c.fillText("‹  Catatan",50,130);c.fillStyle="#8a8a92";c.font=`400 32px ${F}`;c.textAlign="center";c.fillText(v.tg,W/2,260);c.textAlign="left";c.fillStyle="#f1f1ee";c.font=`700 68px ${F}`;let y=360;wrap(c,v.jd,W-120).forEach(l=>{c.fillText(l,60,y);y+=84});c.font=`400 46px ${F}`;y+=20;wrap(c,v.isi,W-120).forEach(l=>{c.fillText(l,60,y);y+=68})}},
+{n:"Daftar Chat",s:"Daftar percakapan: nama, pesan, jam, jumlah belum dibaca",f:[A("baris","Satu baris: nama | pesan | jam | belum dibaca","Pak RT | Malam ini ronda jam berapa? | 21.40 | 2\nBu Sari | Pagarnya sudah dikunci? | 20.15 | 1\nGrup Warga | Foto kegiatan kemarin | 18.02 | 14\nMas Dika | Oke siap | 16.30 | 0")],
+ d(c,v){bg(c,"#0b0b0d");c.fillStyle="#f1f1ee";c.font=`800 84px ${F}`;c.fillText("Obrolan",50,170);let y=260;for(const r of v.baris.split("\n")){const p=r.split("|").map(s=>s.trim());if(!p[0])continue;c.fillStyle=hue(p[0]);c.beginPath();c.arc(120,y+80,66,0,7);c.fill();c.fillStyle="#fff";c.font=`700 50px ${F}`;c.textAlign="center";c.fillText(p[0][0].toUpperCase(),120,y+98);c.textAlign="left";c.fillStyle="#f1f1ee";c.font=`600 44px ${F}`;c.fillText(cut(c,p[0],560),230,y+66);c.fillStyle="#8a8a92";c.font=`400 38px ${F}`;c.fillText(cut(c,p[1]||"",600),230,y+122);c.textAlign="right";c.fillText(p[2]||"",W-50,y+66);if(+p[3]>0){c.fillStyle="#ffb020";c.beginPath();c.arc(W-80,y+112,26,0,7);c.fill();c.fillStyle="#1a1200";c.font=`700 28px ${F}`;c.textAlign="center";c.fillText(p[3],W-80,y+122)}c.textAlign="left";c.fillStyle="#26262b";c.fillRect(230,y+170,W-230,2);y+=190;if(y>H-200)break}}},
+{n:"Chat Satu Pesan",s:"Satu gelembung pesan, kiri atau kanan",f:[T("nm","Nama kontak","Pak RT"),A("ps","Pesan","Malam ini giliranmu keliling ya"),T("jm","Jam","21.40"),S("sisi","Posisi",["Kiri","Kanan"]),S("gaya","Gaya",["iPhone","Android"])],
+ d(c,v){bg(c,"#0b0b0d");head(c,v.nm);bubbles(c,[{t:v.ps,me:v.sisi==="Kanan",time:v.jm}],v.gaya)}},
+{n:"Chat Kustom",s:"Percakapan penuh, awali baris dengan > untuk pesan kanan",f:[T("nm","Nama kontak","Bu Sari"),S("gaya","Gaya",["iPhone","Android"]),A("ps","Pesan (awali > untuk pesan sendiri)","Pagarnya sudah dikunci?\n> Sudah, Bu\n> Gemboknya juga saya cek dua kali\nTerima kasih ya, Pak 🙏")],
+ d(c,v){bg(c,"#0b0b0d");head(c,v.nm);const ms=v.ps.split("\n").filter(Boolean).map((l,i)=>{const me=l.startsWith(">");return{t:me?l.slice(1).trim():l,me,time:`21.${String(10+i*2).padStart(2,"0")}`}});bubbles(c,ms,v.gaya)}},
+{n:"Foto Miring & Crop",s:"Tampilan editor foto: foto miring, kotak crop, dial sudut",nw:1,f:[{k:"ft",l:"Foto pengganti",t:"file",d:""},T("tx","Teks tengah atas","OTOMATIS"),R("m","Kemiringan foto (derajat)",5,-45,45,.1),T("dl","Angka di dial (kosong = ikut kemiringan)",""),R("u","Ukuran kotak crop (%)",100,50,100),R("tg","Tebal garis crop",3,1,10),R("tb","Tebal sudut crop",8,2,24),R("z","Zoom foto (%)",100,100,300)],
+ d(c,v){bg(c,"#000");const u=v.u/100,fw=1044*u,fh=1308*u,fx=540-fw/2,fy=954-fh/2,a=v.m*Math.PI/180;
+  c.save();c.translate(540,954);c.rotate(a);c.beginPath();c.rect(-540,-730,1080,1460);c.clip();if(IMG){const z=Math.max(1080/IMG.width,1460/IMG.height)*v.z/100;c.drawImage(IMG,-IMG.width*z/2,-IMG.height*z/2,IMG.width*z,IMG.height*z)}else{const g=c.createLinearGradient(-500,-600,500,600);g.addColorStop(0,"#3a3a40");g.addColorStop(1,"#18181b");c.fillStyle=g;c.fillRect(-540,-730,1080,1460)}c.restore();
+  
+  c.strokeStyle="#ffffff88";c.lineWidth=2;for(let i=1;i<3;i++){c.beginPath();c.moveTo(fx+fw*i/3,fy);c.lineTo(fx+fw*i/3,fy+fh);c.moveTo(fx,fy+fh*i/3);c.lineTo(fx+fw,fy+fh*i/3);c.stroke()}
+  c.strokeStyle="#fff";c.lineWidth=+v.tg;c.strokeRect(fx,fy,fw,fh);c.lineWidth=+v.tb;c.lineCap="butt";const L=62;
+  [[fx,fy,1,1],[fx+fw,fy,-1,1],[fx,fy+fh,1,-1],[fx+fw,fy+fh,-1,-1]].forEach(([x,y,p,q])=>{c.beginPath();c.moveTo(x+p*L,y);c.lineTo(x,y);c.lineTo(x,y+q*L);c.stroke()});
+  c.beginPath();[[540,fy,1],[540,fy+fh,1],[fx,954,0],[fx+fw,954,0]].forEach(([x,y,h])=>{c.moveTo(h?x-45:x,h?y:y-45);c.lineTo(h?x+45:x,h?y:y+45)});c.stroke();
+  c.fillStyle="#1c1c1e";rr(c,45,30,263,120,60);c.fill();rr(c,772,30,263,120,60);c.fill();
+  c.strokeStyle="#fff";c.fillStyle="#fff";c.lineWidth=5;c.lineCap="round";c.lineJoin="round";
+  c.beginPath();c.moveTo(78,62);c.lineTo(132,62);c.moveTo(90,50);c.lineTo(76,62);c.lineTo(90,74);c.moveTo(120,50);c.lineTo(134,62);c.lineTo(120,74);c.moveTo(105,84);c.lineTo(72,118);c.lineTo(138,118);c.closePath();c.stroke();
+  rr(c,228,74,50,46,12);c.stroke();c.beginPath();c.moveTo(250,60);c.lineTo(282,60);c.lineTo(282,92);c.stroke();
+  c.strokeStyle="#d0d0d0";c.lineWidth=3;rr(c,380,55,320,70,10);c.stroke();c.strokeStyle="#fff";c.lineWidth=4;
+  [[410,74,1,1],[440,74,-1,1],[410,106,1,-1],[440,106,-1,-1]].forEach(([x,y,p,q])=>{c.beginPath();c.moveTo(x+p*10,y);c.lineTo(x,y);c.lineTo(x,y+q*10);c.stroke()});
+  c.font=`700 40px ${F}`;c.textAlign="center";c.fillText(cut(c,v.tx,210),578,108);c.textAlign="left";
+  c.lineWidth=5;rr(c,796,62,66,56,10);c.stroke();c.beginPath();c.moveTo(822,62);c.lineTo(822,118);c.moveTo(822,90);c.lineTo(862,90);c.stroke();[945,975,1005].forEach(x=>{c.beginPath();c.arc(x,90,7,0,7);c.fill()});
+  const ring=(x,col)=>{c.fillStyle="#1c1c1e";c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.arc(x,1738,66,0,7);c.fill();c.stroke()};
+  ring(539,"#7a6500");ring(736,"#555");ring(932,"#555");
+  c.strokeStyle="#ffd60a";c.lineWidth=5;c.beginPath();c.arc(539,1738,66,Math.min(-Math.PI/2,-Math.PI/2+a),Math.max(-Math.PI/2,-Math.PI/2+a));c.stroke();
+  c.fillStyle="#ffd60a";c.font=`600 46px ${F}`;c.textAlign="center";c.fillText(v.dl!==""?v.dl:String(Math.round(v.m)),539,1755);c.textAlign="left";
+  c.fillStyle="#fff";rr(c,712,1718,22,42,4);c.fill();rr(c,740,1718,22,42,4);c.fill();c.beginPath();c.moveTo(913,1738);c.lineTo(950,1718);c.lineTo(950,1758);c.closePath();c.fill();
+  c.strokeStyle="#777";c.lineWidth=3;for(let x=55,i=0;x<=955;x+=25,i++){const h=i%6===0?44:30;c.beginPath();c.moveTo(x,1885-h/2);c.lineTo(x,1885+h/2);c.stroke()}
+  c.strokeStyle="#ffd60a";c.lineWidth=5;c.beginPath();c.moveTo(529,1835);c.lineTo(529,1915);c.stroke();
+  c.fillStyle="#aaa";c.beginPath();c.arc(Math.max(60,Math.min(950,529-v.m*15)),1853,8,0,7);c.fill()}},
+{n:"Info Saluran & Grup",s:"Kartu info dengan foto profil, nama, dan deskripsi",f:[S("tp","Jenis",["Saluran","Grup"]),T("nm","Nama","Warga Blok C"),T("jl","Jumlah","248 anggota"),A("ds","Deskripsi","Kabar ronda, jadwal piket, dan info penting lingkungan."),{k:"ft",l:"Foto profil",t:"file",d:""}],
+ d(c,v){bg(c,"#0b0b0d");const cx=W/2,cy=420,r=190;c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();if(IMG){const s=Math.max(2*r/IMG.width,2*r/IMG.height);c.drawImage(IMG,cx-IMG.width*s/2,cy-IMG.height*s/2,IMG.width*s,IMG.height*s)}else{c.fillStyle=hue(v.nm||"a");c.fillRect(cx-r,cy-r,2*r,2*r);c.fillStyle="#fff";c.font=`700 170px ${F}`;c.textAlign="center";c.fillText((v.nm||"?")[0].toUpperCase(),cx,cy+60)}c.restore();c.textAlign="center";c.fillStyle="#f1f1ee";c.font=`700 68px ${F}`;c.fillText(cut(c,v.nm,W-120),cx,750);c.fillStyle="#8a8a92";c.font=`400 40px ${F}`;c.fillText(v.tp+" · "+v.jm,cx,820);rr(c,60,900,W-120,420,36);c.fillStyle="#141417";c.fill();c.textAlign="left";c.fillStyle="#ffb020";c.font=`600 34px ${F}`;c.fillText("Deskripsi",110,985);c.fillStyle="#f1f1ee";c.font=`400 42px ${F}`;wrap(c,v.ds,W-220).slice(0,6).forEach((l,i)=>c.fillText(l,110,1060+i*58))}}
+].map(m=>(m.draw=m.d,m));
+function draw(){const c=$("#cv").getContext("2d");c.save();cur.draw(c,V);c.restore();if(V.tanda!=="Tidak"&&!cur.nw){c.fillStyle="#ffffff55";c.font=`500 28px ${F}`;c.textAlign="center";c.fillText("Ronda Studio",W/2,H-48);c.textAlign="left"}}
+function home(){cur=null;document.body.classList.remove("pvonly");app.innerHTML=`<div class="top"><div class="logo">R.</div><div><b>RONDA STUDIO</b><small>pembuat gambar layar HP</small></div></div><h1>Pilih alat</h1>`+M.map((m,i)=>`<button class="row" data-i="${i}"><i>${String(i+1).padStart(2,"0")}</i><span><b>${m.n}</b><small>${m.s}</small></span><em>›</em></button>`).join("")}
+function edit(i){cur=M[i];document.body.classList.remove("pvonly");V={tanda:"Ya"};cur.f.forEach(f=>V[f.k]=f.d);
+ const fld=f=>{const id="f_"+f.k;const e=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  if(f.t==="area")return`<label>${f.l}<textarea id="${id}" rows="5">${e(f.d)}</textarea></label>`;
+  if(f.t==="range")return`<label>${f.l}<div class="rg"><input type="range" id="${id}" min="${f.a}" max="${f.b}" step="${f.st||1}" value="${f.d}"><output>${f.d}</output></div></label>`;
+  if(f.t==="sel")return`<label>${f.l}<select id="${id}">${f.o.map(o=>`<option>${o}</option>`).join("")}</select></label>`;
+  if(f.t==="file")return`<label>${f.l}<input type="file" id="${id}" accept="image/*"></label>`;
+  return`<label>${f.l}<input type="text" id="${id}" value="${e(f.d)}"></label>`};
+ app.innerHTML=`<div class="bar"><button id="back" aria-label="Kembali">‹</button><b>${cur.n}</b><span style="flex:1"></span><button id="eye" aria-label="Pratinjau penuh">◉</button><button id="un" aria-label="Urungkan">↶</button><button id="re" aria-label="Ulangi">↷</button></div><div class="pv"><canvas id="cv" width="${W}" height="${H}"></canvas></div><form onsubmit="return false">${cur.f.map(fld).join("")}${fld({k:"tanda",l:"Tanda kecil di bawah gambar",t:"sel",o:["Ya","Tidak"]})}</form><div class="save"><button id="sv">SIMPAN GAMBAR</button></div>`;HS=[JSON.stringify(V)];HI=0;draw()}
+function snap(){const t=JSON.stringify(V);if(t===HS[HI])return;HS=HS.slice(0,HI+1);HS.push(t);if(HS.length>60)HS.shift();HI=HS.length-1}
+function go(d){const n=HI+d;if(n<0||n>=HS.length)return;HI=n;V=JSON.parse(HS[n]);[...cur.f,{k:"tanda"}].forEach(f=>{const e=$("#f_"+f.k);if(e&&e.type!=="file"){e.value=V[f.k];if(e.type==="range")e.nextElementSibling.textContent=V[f.k]}});draw()}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i!==undefined)edit(+b.dataset.i);if(b.id==="back")home();if(b.id==="sv")save();if(b.id==="eye")document.body.classList.toggle("pvonly");if(b.id==="un")go(-1);if(b.id==="re")go(1)});
+app.addEventListener("input",e=>{const el=e.target,k=el.id.slice(2);if(!cur||!el.id.startsWith("f_"))return;
+ if(el.type==="file"){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{IMG=im;draw();toast("Foto dipasang")};im.src=URL.createObjectURL(f);return}
+ V[k]=el.value;if(el.type==="range")el.nextElementSibling.textContent=el.value;snap();draw()});
+async function save(){const cv=$("#cv"),blob=await new Promise(r=>cv.toBlob(r,"image/png")),f=new File([blob],"ronda-studio.png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ronda-studio.png";a.click();toast("Gambar disimpan")}
+home();setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>$("#splash").remove(),400)},1000);
+</script></body></html>
