@@ -1,0 +1,6 @@
+{
+  "appId": "com.rondastudio.app",
+  "appName": "Ronda Studio",
+  "webDir": "www",
+  "android": { "backgroundColor": "#12233d" }
+}
