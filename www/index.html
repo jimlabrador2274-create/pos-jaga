@@ -40,6 +40,7 @@ textarea{resize:vertical}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.on{opacity:1}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(min-width:700px){html{background:#050507}body{width:400px;height:calc(100% - 40px);max-height:860px;margin:20px auto;border-radius:34px;border:9px solid #000;box-shadow:0 20px 60px #0008}}
+.hf{padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .pvonly form,.pvonly .save{display:none}.pvonly canvas{max-height:78vh}
 @media(prefers-reduced-motion:reduce){#splash .ld i{animation-duration:.01s}}
 </style></head><body>
@@ -62,6 +63,40 @@ function bubbles(c,msgs,st){let y=300;const ios=st!=="Android";
   c.fillStyle="#fff";L.forEach((l,i)=>c.fillText(l,x+35,y+62+i*60));
   c.font=`400 26px ${F}`;c.fillStyle="#ffffffaa";c.textAlign="right";c.fillText(m.time||"",x+w-26,y+h-20);c.textAlign="left";y+=h+26;if(y>H-150)break}}
 const T=(k,l,d)=>({k,l,d,t:"text"}),A=(k,l,d)=>({k,l,d,t:"area"}),R=(k,l,d,a,b,st)=>({k,l,d,t:"range",a,b,st}),S=(k,l,o)=>({k,l,d:o[0],t:"sel",o});
+
+const G=(g,f)=>(f.g=g,f);
+function kom(c,v){
+ c.fillStyle="#000";c.fillRect(0,0,W,H);c.textAlign="left";
+ const KB=1180,cb=1130,z=+v.kz/100,sc=+v.ku/100,pw=Math.round(560*sc),ph=Math.round(600*sc);
+ const cx=190,cw=850,rowH=110,ct=cb-rowH-24-ph,px=cx+14,py=ct+14;
+ rr(c,cx,ct,cw,cb-ct,56);c.fillStyle="#1c1c1e";c.fill();c.strokeStyle="#2c2c2e";c.lineWidth=2;c.stroke();
+ c.save();rr(c,px,py,pw,ph,44);c.clip();
+ if(IMG){const s=Math.max(pw/IMG.width,ph/IMG.height)*z;c.drawImage(IMG,px+pw/2-IMG.width*s/2,py+ph/2-IMG.height*s/2,IMG.width*s,IMG.height*s)}else{c.fillStyle="#3a3a3c";c.fillRect(px,py,pw,ph)}
+ c.restore();
+ c.fillStyle="#141416dd";c.beginPath();c.arc(px+pw-36,py+36,24,0,7);c.fill();
+ c.strokeStyle="#fff";c.lineWidth=5;c.lineCap="round";c.beginPath();c.moveTo(px+pw-45,py+27);c.lineTo(px+pw-27,py+45);c.moveTo(px+pw-27,py+27);c.lineTo(px+pw-45,py+45);c.stroke();
+ c.fillStyle="#3a3a3c";c.fillRect(cx+24,cb-rowH,cw-48,2);
+ const ph0=v.km==="Add comment or Send"||v.km==="";
+ const tx=ph0?(v.km||"Add comment or Send"):v.km;
+ c.font=`400 44px ${F}`;c.fillStyle=ph0?"#8e8e93":"#fff";
+ const shown=cut(c,tx,cw-110);
+ if(ph0){c.fillStyle="#0a84ff";c.fillRect(cx+30,cb-rowH+30,4,50);c.fillStyle="#8e8e93";c.fillText(shown,cx+46,cb-38)}
+ else{c.fillText(shown,cx+30,cb-38);c.fillStyle="#0a84ff";c.fillRect(cx+30+c.measureText(shown).width+4,cb-rowH+30,4,50)}
+ c.fillStyle="#2c2c2e";c.beginPath();c.arc(96,cb-55,55,0,7);c.fill();
+ c.strokeStyle="#fff";c.lineWidth=6;c.beginPath();c.moveTo(72,cb-55);c.lineTo(120,cb-55);c.moveTo(96,cb-79);c.lineTo(96,cb-31);c.stroke();
+ c.fillStyle="#151517";c.fillRect(0,KB,W,H-KB);
+ c.fillStyle="#3a3a3c";c.fillRect(360,KB+28,2,50);c.fillRect(720,KB+28,2,50);
+ const kw=94.8,g=12,kh=110;
+ const key=(x,y,w,t,fs,col)=>{rr(c,x,y,w,kh,16);c.fillStyle=col||"#3a3a3c";c.fill();if(t){c.fillStyle="#fff";c.font=`400 ${fs||52}px ${F}`;c.textAlign="center";c.fillText(t,x+w/2,y+kh/2+(fs&&fs<40?13:18));c.textAlign="left"}};
+ [..."qwertyuiop"].forEach((t,i)=>key(12+i*(kw+g),1290,kw,t));
+ [..."asdfghjkl"].forEach((t,i)=>key(65.4+i*(kw+g),1420,kw,t));
+ key(12,1550,148,"",0,"#2a2a2c");[..."zxcvbnm"].forEach((t,i)=>key(172+i*(kw+g),1550,kw,t));key(920,1550,148,"",0,"#2a2a2c");
+ c.strokeStyle="#fff";c.lineWidth=5;c.lineJoin="round";
+ c.beginPath();c.moveTo(86,1585);c.lineTo(62,1612);c.lineTo(78,1612);c.lineTo(78,1632);c.lineTo(94,1632);c.lineTo(94,1612);c.lineTo(110,1612);c.closePath();c.stroke();
+ c.beginPath();c.moveTo(966,1580);c.lineTo(1034,1580);c.lineTo(1034,1630);c.lineTo(966,1630);c.lineTo(940,1605);c.closePath();c.moveTo(990,1592);c.lineTo(1014,1618);c.moveTo(1014,1592);c.lineTo(990,1618);c.stroke();
+ key(12,1680,150,"123",38,"#2a2a2c");key(174,1680,110,"🙂",44,"#2a2a2c");key(296,1680,530,"space",36);key(838,1680,230,"return",36,"#2a2a2c");
+ c.fillStyle="#fff";rr(c,330,1868,420,12,6);c.fill();
+}
 const M=[
 {n:"Quotes Teks",s:"Satu kalimat per baris, emoji ikut tampil",f:[A("teks","Teks (satu kalimat per baris)","Jaga yang ada,\nsabar yang belum 🙂\nsisanya serahkan ke malam"),T("nama","Nama (opsional)",""),R("uk","Ukuran huruf",72,40,120),S("tema","Tema",["Gelap","Terang"])],
  d(c,v){const g=v.tema==="Gelap";bg(c,g?"#0b0b0d":"#f4f4f2");c.fillStyle=g?"#f1f1ee":"#141417";const z=+v.uk;c.font=`700 ${z}px ${F}`;const L=wrap(c,v.teks,W-180);let y=(H-L.length*z*1.3)/2+z;L.forEach(l=>{c.fillText(l,90,y);y+=z*1.3});if(v.nama){c.font=`500 40px ${F}`;c.fillStyle="#8a8a92";c.fillText("— "+v.nama,90,y+20)}}},
@@ -73,8 +108,8 @@ const M=[
  d(c,v){bg(c,"#0b0b0d");head(c,v.nm);bubbles(c,[{t:v.ps,me:v.sisi==="Kanan",time:v.jm}],v.gaya)}},
 {n:"Chat Kustom",s:"Percakapan penuh, awali baris dengan > untuk pesan kanan",f:[T("nm","Nama kontak","Bu Sari"),S("gaya","Gaya",["iPhone","Android"]),A("ps","Pesan (awali > untuk pesan sendiri)","Pagarnya sudah dikunci?\n> Sudah, Bu\n> Gemboknya juga saya cek dua kali\nTerima kasih ya, Pak 🙏")],
  d(c,v){bg(c,"#0b0b0d");head(c,v.nm);const ms=v.ps.split("\n").filter(Boolean).map((l,i)=>{const me=l.startsWith(">");return{t:me?l.slice(1).trim():l,me,time:`21.${String(10+i*2).padStart(2,"0")}`}});bubbles(c,ms,v.gaya)}},
-{n:"Foto Miring & Crop",s:"Tampilan editor foto: foto miring, kotak crop, dial sudut",nw:1,f:[{k:"ft",l:"Foto pengganti",t:"file",d:""},T("tx","Teks tengah atas","OTOMATIS"),R("m","Kemiringan foto (derajat)",5,-45,45,.1),T("dl","Angka di dial (kosong = ikut kemiringan)",""),R("u","Ukuran kotak crop (%)",100,50,100),R("tg","Tebal garis crop",3,1,10),R("tb","Tebal sudut crop",8,2,24),R("z","Zoom foto (%)",100,100,300)],
- d(c,v){bg(c,"#000");const u=v.u/100,fw=1044*u,fh=1308*u,fx=540-fw/2,fy=954-fh/2,a=v.m*Math.PI/180;
+{n:"Ganti Foto & Crop",s:"Template crop miring dan tampilan komentar",nw:1,f:[S("tpl","Template",["Crop Miring","Komentar"]),{k:"ft",l:"Foto pengganti",t:"file",d:""},G("Crop Miring",T("tx","Teks tengah atas","OTOMATIS")),G("Crop Miring",R("m","Kemiringan foto (derajat)",5,-45,45,.1)),G("Crop Miring",T("dl","Angka di dial (kosong = ikut kemiringan)","")),G("Crop Miring",R("u","Ukuran kotak crop (%)",100,50,100)),G("Crop Miring",R("tg","Tebal garis crop",3,1,10)),G("Crop Miring",R("tb","Tebal sudut crop",8,2,24)),G("Crop Miring",R("z","Zoom foto (%)",100,100,300)),G("Komentar",T("km","Teks komentar","Add comment or Send")),G("Komentar",R("kz","Zoom foto (%)",100,100,300)),G("Komentar",R("ku","Ukuran foto (%)",100,50,120))],
+ d(c,v){if(v.tpl==="Komentar")return kom(c,v);bg(c,"#000");const u=v.u/100,fw=1044*u,fh=1308*u,fx=540-fw/2,fy=954-fh/2,a=v.m*Math.PI/180;
   c.save();c.translate(540,954);c.rotate(a);c.beginPath();c.rect(-540,-730,1080,1460);c.clip();if(IMG){const z=Math.max(1080/IMG.width,1460/IMG.height)*v.z/100;c.drawImage(IMG,-IMG.width*z/2,-IMG.height*z/2,IMG.width*z,IMG.height*z)}else{const g=c.createLinearGradient(-500,-600,500,600);g.addColorStop(0,"#3a3a40");g.addColorStop(1,"#18181b");c.fillStyle=g;c.fillRect(-540,-730,1080,1460)}c.restore();
   
   c.strokeStyle="#ffffff88";c.lineWidth=2;for(let i=1;i<3;i++){c.beginPath();c.moveTo(fx+fw*i/3,fy);c.lineTo(fx+fw*i/3,fy+fh);c.moveTo(fx,fy+fh*i/3);c.lineTo(fx+fw,fy+fh*i/3);c.stroke()}
@@ -103,19 +138,20 @@ const M=[
 function draw(){const c=$("#cv").getContext("2d");c.save();cur.draw(c,V);c.restore();if(V.tanda!=="Tidak"&&!cur.nw){c.fillStyle="#ffffff55";c.font=`500 28px ${F}`;c.textAlign="center";c.fillText("Ronda Studio",W/2,H-48);c.textAlign="left"}}
 function home(){cur=null;document.body.classList.remove("pvonly");app.innerHTML=`<div class="top"><div class="logo">R.</div><div><b>RONDA STUDIO</b><small>pembuat gambar layar HP</small></div></div><h1>Pilih alat</h1>`+M.map((m,i)=>`<button class="row" data-i="${i}"><i>${String(i+1).padStart(2,"0")}</i><span><b>${m.n}</b><small>${m.s}</small></span><em>›</em></button>`).join("")}
 function edit(i){cur=M[i];document.body.classList.remove("pvonly");V={tanda:"Ya"};cur.f.forEach(f=>V[f.k]=f.d);
- const fld=f=>{const id="f_"+f.k;const e=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  if(f.t==="area")return`<label>${f.l}<textarea id="${id}" rows="5">${e(f.d)}</textarea></label>`;
-  if(f.t==="range")return`<label>${f.l}<div class="rg"><input type="range" id="${id}" min="${f.a}" max="${f.b}" step="${f.st||1}" value="${f.d}"><output>${f.d}</output></div></label>`;
-  if(f.t==="sel")return`<label>${f.l}<select id="${id}">${f.o.map(o=>`<option>${o}</option>`).join("")}</select></label>`;
-  if(f.t==="file")return`<label>${f.l}<input type="file" id="${id}" accept="image/*"></label>`;
-  return`<label>${f.l}<input type="text" id="${id}" value="${e(f.d)}"></label>`};
- app.innerHTML=`<div class="bar"><button id="back" aria-label="Kembali">‹</button><b>${cur.n}</b><span style="flex:1"></span><button id="eye" aria-label="Pratinjau penuh">◉</button><button id="un" aria-label="Urungkan">↶</button><button id="re" aria-label="Ulangi">↷</button></div><div class="pv"><canvas id="cv" width="${W}" height="${H}"></canvas></div><form onsubmit="return false">${cur.f.map(fld).join("")}${fld({k:"tanda",l:"Tanda kecil di bawah gambar",t:"sel",o:["Ya","Tidak"]})}</form><div class="save"><button id="sv">SIMPAN GAMBAR</button></div>`;HS=[JSON.stringify(V)];HI=0;draw()}
+ const gg=f=>f.g?` data-g="${f.g}"`:"";const fld=f=>{const id="f_"+f.k;const e=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  if(f.t==="area")return`<label${gg(f)}>${f.l}<textarea id="${id}" rows="5">${e(f.d)}</textarea></label>`;
+  if(f.t==="range")return`<label${gg(f)}>${f.l}<div class="rg"><input type="range" id="${id}" min="${f.a}" max="${f.b}" step="${f.st||1}" value="${f.d}"><output>${f.d}</output></div></label>`;
+  if(f.t==="sel")return`<label${gg(f)}>${f.l}<select id="${id}">${f.o.map(o=>`<option>${o}</option>`).join("")}</select></label>`;
+  if(f.t==="file")return`<label${gg(f)}>${f.l}<input type="file" id="${id}" accept="image/*"></label><button type="button" class="hf" id="hf">HAPUS FOTO</button>`;
+  return`<label${gg(f)}>${f.l}<input type="text" id="${id}" value="${e(f.d)}"></label>`};
+ app.innerHTML=`<div class="bar"><button id="back" aria-label="Kembali">‹</button><b>${cur.n}</b><span style="flex:1"></span><button id="eye" aria-label="Pratinjau penuh">◉</button><button id="un" aria-label="Urungkan">↶</button><button id="re" aria-label="Ulangi">↷</button></div><div class="pv"><canvas id="cv" width="${W}" height="${H}"></canvas></div><form onsubmit="return false">${cur.f.map(fld).join("")}${fld({k:"tanda",l:"Tanda kecil di bawah gambar",t:"sel",o:["Ya","Tidak"]})}</form><div class="save"><button id="sv">SIMPAN GAMBAR</button></div>`;HS=[JSON.stringify(V)];HI=0;draw();vis()}
+function vis(){if(!cur)return;app.querySelectorAll("[data-g]").forEach(l=>l.style.display=l.dataset.g===V.tpl?"":"none")}
 function snap(){const t=JSON.stringify(V);if(t===HS[HI])return;HS=HS.slice(0,HI+1);HS.push(t);if(HS.length>60)HS.shift();HI=HS.length-1}
-function go(d){const n=HI+d;if(n<0||n>=HS.length)return;HI=n;V=JSON.parse(HS[n]);[...cur.f,{k:"tanda"}].forEach(f=>{const e=$("#f_"+f.k);if(e&&e.type!=="file"){e.value=V[f.k];if(e.type==="range")e.nextElementSibling.textContent=V[f.k]}});draw()}
-app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i!==undefined)edit(+b.dataset.i);if(b.id==="back")home();if(b.id==="sv")save();if(b.id==="eye")document.body.classList.toggle("pvonly");if(b.id==="un")go(-1);if(b.id==="re")go(1)});
+function go(d){const n=HI+d;if(n<0||n>=HS.length)return;HI=n;V=JSON.parse(HS[n]);[...cur.f,{k:"tanda"}].forEach(f=>{const e=$("#f_"+f.k);if(e&&e.type!=="file"){e.value=V[f.k];if(e.type==="range")e.nextElementSibling.textContent=V[f.k]}});draw();vis()}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i!==undefined)edit(+b.dataset.i);if(b.id==="back")home();if(b.id==="sv")save();if(b.id==="eye")document.body.classList.toggle("pvonly");if(b.id==="un")go(-1);if(b.id==="re")go(1);if(b.id==="hf"){IMG=null;const fi=$("#f_ft");if(fi)fi.value="";draw();toast("Foto dihapus")}});
 app.addEventListener("input",e=>{const el=e.target,k=el.id.slice(2);if(!cur||!el.id.startsWith("f_"))return;
  if(el.type==="file"){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{IMG=im;draw();toast("Foto dipasang")};im.src=URL.createObjectURL(f);return}
- V[k]=el.value;if(el.type==="range")el.nextElementSibling.textContent=el.value;snap();draw()});
+ V[k]=el.value;if(el.type==="range")el.nextElementSibling.textContent=el.value;snap();draw();vis()});
 async function save(){const cv=$("#cv"),blob=await new Promise(r=>cv.toBlob(r,"image/png")),f=new File([blob],"ronda-studio.png",{type:"image/png"});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){return}}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ronda-studio.png";a.click();toast("Gambar disimpan")}
